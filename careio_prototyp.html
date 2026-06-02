@@ -1,0 +1,1764 @@
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    background: #f0f2f5;
+    border-radius: 12px;
+    gap: 1rem
+  }
+
+  .user-toggle {
+    display: flex;
+    background: #1a3a6b;
+    border-radius: 24px;
+    padding: 4px;
+    gap: 4px
+  }
+
+  .utab {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    border: none;
+    background: transparent;
+    transition: all 0.2s
+  }
+
+  .utab.on {
+    background: white;
+    color: #1a3a6b
+  }
+
+  .phones {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center
+  }
+
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px
+  }
+
+  .phone-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #666;
+    text-transform: uppercase
+  }
+
+  .phone {
+    width: 300px;
+    height: 600px;
+    background: #fff;
+    border-radius: 32px;
+    border: 7px solid #1a1a2e;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25)
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden
+  }
+
+  .screen.active {
+    display: flex
+  }
+
+  .sb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 14px 3px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #1a3a6b;
+    flex-shrink: 0;
+    background: white
+  }
+
+  .sb-r {
+    display: flex;
+    gap: 3px;
+    align-items: center
+  }
+
+  .sb-bat {
+    width: 14px;
+    height: 8px;
+    border: 1.5px solid #1a3a6b;
+    border-radius: 2px;
+    position: relative;
+    margin-left: 3px
+  }
+
+  .sb-bat::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 4px;
+    background: #1a3a6b;
+    border-radius: 1px
+  }
+
+  .sb-batf {
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    bottom: 1px;
+    width: 65%;
+    background: #1a3a6b;
+    border-radius: 1px
+  }
+
+  .sb-sig {
+    width: 2px;
+    height: 7px;
+    background: #1a3a6b;
+    border-radius: 1px
+  }
+
+  .sb-sig:nth-child(1) {
+    height: 3px
+  }
+
+  .sb-sig:nth-child(2) {
+    height: 5px
+  }
+
+  .app-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 14px 4px;
+    flex-shrink: 0;
+    background: white;
+    border-bottom: 1px solid #f0f0f0
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 7px
+  }
+
+  .logo-nm {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1a3a6b;
+    letter-spacing: -0.3px
+  }
+
+  .hdr-icons {
+    display: flex;
+    gap: 6px
+  }
+
+  .hico {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid #e0e6f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative
+  }
+
+  .hico svg {
+    width: 13px;
+    height: 13px;
+    stroke: #1a3a6b;
+    fill: none;
+    stroke-width: 2
+  }
+
+  .badge-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    background: #e53935;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: white;
+    font-weight: 700;
+    border: 1.5px solid white
+  }
+
+  .sc {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden
+  }
+
+  .sc::-webkit-scrollbar {
+    width: 0
+  }
+
+  .bnav {
+    display: flex;
+    border-top: 1px solid #f0f0f0;
+    padding: 6px 0 10px;
+    background: white;
+    flex-shrink: 0
+  }
+
+  .bn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 2px 0
+  }
+
+  .bn svg {
+    width: 18px;
+    height: 18px;
+    stroke: #aaa;
+    fill: none;
+    stroke-width: 1.8
+  }
+
+  .bn span {
+    font-size: 9px;
+    color: #aaa
+  }
+
+  .bn.on svg {
+    stroke: #1a3a6b
+  }
+
+  .bn.on span {
+    color: #1a3a6b
+  }
+
+  .btn-g {
+    background: #1cb85e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%
+  }
+
+  .btn-w {
+    background: white;
+    color: #1a3a6b;
+    border: 2px solid #1a3a6b;
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%
+  }
+
+  .btn-r {
+    background: #e53935;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px
+  }
+
+  .inp {
+    width: 100%;
+    border: 1.5px solid #d8e2f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #222;
+    outline: none;
+    background: #f8fafd
+  }
+
+  .med-row {
+    display: flex;
+    align-items: center;
+    padding: 9px 14px;
+    border-bottom: 1px solid #f5f5f5;
+    gap: 10px;
+    cursor: pointer
+  }
+
+  .med-ico {
+    width: 34px;
+    height: 34px;
+    background: #eef2fb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0
+  }
+
+  .med-ico svg {
+    width: 18px;
+    height: 18px;
+    stroke: #1a3a6b;
+    fill: none;
+    stroke-width: 1.8
+  }
+
+  .med-info {
+    flex: 1
+  }
+
+  .med-time {
+    font-size: 10px;
+    font-weight: 700;
+    color: #1a3a6b
+  }
+
+  .med-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e
+  }
+
+  .med-dose {
+    font-size: 11px;
+    color: #888
+  }
+
+  .med-st {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0
+  }
+
+  .st-ok {
+    background: #e8f5ee
+  }
+
+  .st-warn {
+    background: #fff3e0
+  }
+
+  .st-miss {
+    background: #fdecea
+  }
+
+  .st-pend {
+    background: #f5f5f5;
+    border: 2px solid #ddd
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(14px)
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0)
+    }
+  }
+
+  .screen.active {
+    animation: slide-in 0.18s ease-out
+  }
+
+  .scr-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 310px;
+    justify-content: center
+  }
+
+  .st {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid #d0d8e8;
+    background: #f8fafd;
+    color: #555;
+    cursor: pointer
+  }
+
+  .st.on {
+    background: #1a3a6b;
+    color: white;
+    border-color: #1a3a6b
+  }
+
+  .sec-hdr {
+    padding: 10px 14px 5px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #888;
+    letter-spacing: 0.09em;
+    text-transform: uppercase
+  }
+
+  .back-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0
+  }
+
+  .back-row svg {
+    width: 16px;
+    height: 16px;
+    stroke: #1a3a6b;
+    fill: none;
+    stroke-width: 2.5
+  }
+
+  .back-row span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a3a6b
+  }
+
+  .alert-card {
+    margin: 8px 14px;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer
+  }
+
+  .ac-red {
+    background: #fdecea
+  }
+
+  .ac-amber {
+    background: #fff8e1
+  }
+
+  .ac-green {
+    background: #e8f5ee
+  }
+
+  .ac-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0
+  }
+
+  .ac-ico svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+    fill: none
+  }
+
+  .ac-text {
+    flex: 1
+  }
+
+  .ac-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e
+  }
+
+  .ac-sub {
+    font-size: 11px;
+    color: #888;
+    margin-top: 1px
+  }
+
+  .ac-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0
+  }
+
+  .ptab {
+    display: flex;
+    border-bottom: 1px solid #e8eef8;
+    background: white;
+    flex-shrink: 0
+  }
+
+  .pt {
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #aaa;
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent
+  }
+
+  .pt.on {
+    color: #1a3a6b;
+    border-bottom-color: #1a3a6b
+  }
+
+  .chat-bubble {
+    max-width: 80%;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 3px 0
+  }
+
+  .cb-them {
+    background: #eef2fb;
+    color: #1a1a2e;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px
+  }
+
+  .cb-me {
+    background: #1a3a6b;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px
+  }
+
+  .chat-chips {
+    display: flex;
+    gap: 6px;
+    padding: 8px 14px;
+    overflow-x: auto;
+    flex-shrink: 0;
+    border-top: 1px solid #f0f0f0
+  }
+
+  .chat-chips::-webkit-scrollbar {
+    height: 0
+  }
+
+  .chip {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 16px;
+    border: 1.5px solid #d0d8e8;
+    background: white;
+    color: #1a3a6b;
+    white-space: nowrap;
+    cursor: pointer;
+    font-weight: 600
+  }
+
+  .chat-inp {
+    display: flex;
+    padding: 8px 14px 10px;
+    gap: 8px;
+    border-top: 1px solid #f0f0f0;
+    flex-shrink: 0;
+    background: white;
+    align-items: center
+  }
+
+  .chat-inp input {
+    flex: 1;
+    border: 1.5px solid #d0d8e8;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 12px;
+    outline: none;
+    background: #f8fafd
+  }
+
+  .chat-send {
+    width: 32px;
+    height: 32px;
+    background: #1a3a6b;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0
+  }
+
+  .chat-send svg {
+    width: 14px;
+    height: 14px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2.5
+  }
+
+  @keyframes pulse-ring {
+
+    0%,
+    100% {
+      transform: scale(1)
+    }
+
+    50% {
+      transform: scale(1.07)
+    }
+  }
+
+  @keyframes wave {
+
+    0%,
+    100% {
+      transform: scaleY(1)
+    }
+
+    50% {
+      transform: scaleY(1.9)
+    }
+  }
+
+  .wbar {
+    width: 3px;
+    background: #1a3a6b;
+    border-radius: 2px;
+    display: inline-block
+  }
+
+  .prog-bar-bg {
+    background: #e8eef8;
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden
+  }
+
+  .prog-bar-fill {
+    background: #1cb85e;
+    height: 8px;
+    border-radius: 6px
+  }
+
+  @keyframes scan-mv {
+    0% {
+      top: 8px
+    }
+
+    50% {
+      top: 150px
+    }
+
+    100% {
+      top: 8px
+    }
+  }
+</style>
+
+<h2 class="sr-only" style="text-align: center;">Careio Clickable Prototypes</h2>
+
+<div class="wrap">
+  <div class="user-toggle">
+    <button class="utab on" id="utab-patient" onclick="setUser('patient')">Patient App</button>
+    <button class="utab" id="utab-caregiver" onclick="setUser('caregiver')">Caregiver App</button>
+  </div>
+
+  <div class="phones">
+    <!-- PATIENT PHONE -->
+    <div class="phone-wrap" id="phone-patient">
+      <div class="phone-label">Patient · Elderly</div>
+      <div class="phone" id="ph-patient">
+
+        <!-- LOGO SVG definition (inline, reused via JS innerHTML) -->
+
+        <!-- REGISTRATION -->
+        <div class="screen active" id="s-register">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="sc" style="padding:0 20px 20px">
+            <div style="display:flex;flex-direction:column;align-items:center;margin:18px 0 16px">
+              <svg width="52" height="56" viewBox="0 0 52 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 2L4 10V28C4 40 14 50 26 54C38 50 48 40 48 28V10L26 2Z" fill="#1a3a6b" />
+                <rect x="22" y="16" width="8" height="20" rx="2" fill="white" />
+                <rect x="16" y="22" width="20" height="8" rx="2" fill="white" />
+                <path d="M16 38L26 46L36 38" stroke="white" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" fill="none" />
+              </svg>
+              <span
+                style="font-size:20px;font-weight:800;color:#1a3a6b;margin-top:6px;letter-spacing:-0.3px">Careio</span>
+            </div>
+            <div style="font-size:19px;font-weight:800;color:#1a1a2e;text-align:center;margin-bottom:4px">Let's get
+              started</div>
+            <div style="font-size:12px;color:#888;text-align:center;margin-bottom:18px;line-height:1.5">Careio is here
+              to help you manage medications with ease.</div>
+            <div style="margin-bottom:10px"><input class="inp" placeholder="Your name" type="text" /></div>
+            <div style="margin-bottom:10px"><input class="inp" placeholder="Mobile number" type="tel" /></div>
+            <div style="margin-bottom:10px"><input class="inp" placeholder="Email" type="email" /></div>
+            <div style="margin-bottom:14px"><input class="inp" placeholder="Password" type="password" /></div>
+            <button class="btn-g" onclick="goP('dashboard')">CONTINUE SIGN UP</button>
+            <div style="text-align:center;color:#888;font-size:11px;margin:10px 0">OR</div>
+            <button class="btn-w" onclick="goP('login')"
+              style="display:flex;align-items:center;justify-content:center;gap:8px">
+              <svg width="14" height="14" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              SIGN IN
+            </button>
+            <div
+              style="display:flex;align-items:center;gap:6px;margin-top:14px;padding-top:10px;border-top:1px solid #f0f0f0">
+              <svg width="12" height="12" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0110 0v4" />
+              </svg>
+              <span style="font-size:10px;color:#888">We keep your information safe and private.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="screen" id="s-login">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:10px 20px 0;cursor:pointer" onclick="goP('register')">
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2.5">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </div>
+          <div class="sc" style="padding:4px 20px 20px">
+            <div style="display:flex;flex-direction:column;align-items:center;margin:8px 0 14px">
+              <svg width="52" height="56" viewBox="0 0 52 56" fill="none">
+                <path d="M26 2L4 10V28C4 40 14 50 26 54C38 50 48 40 48 28V10L26 2Z" fill="#1a3a6b" />
+                <rect x="22" y="16" width="8" height="20" rx="2" fill="white" />
+                <rect x="16" y="22" width="20" height="8" rx="2" fill="white" />
+                <path d="M16 38L26 46L36 38" stroke="white" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" fill="none" />
+              </svg>
+              <span
+                style="font-size:20px;font-weight:800;color:#1a3a6b;margin-top:6px;letter-spacing:-0.3px">Careio</span>
+            </div>
+            <div style="font-size:19px;font-weight:800;color:#1a1a2e;text-align:center;margin-bottom:4px">Let's get
+              started</div>
+            <div style="font-size:12px;color:#888;text-align:center;margin-bottom:18px">Careio is here to help you
+              manage medications with ease.</div>
+            <div style="margin-bottom:10px"><input class="inp" placeholder="Mobile number / Email" /></div>
+            <div style="margin-bottom:16px"><input class="inp" placeholder="Password" type="password" /></div>
+            <button class="btn-g" onclick="goP('dashboard')">SIGN IN</button>
+            <div style="text-align:center;color:#888;font-size:11px;margin:10px 0">OR</div>
+            <button class="btn-w" onclick="goP('register')"
+              style="display:flex;align-items:center;justify-content:center;gap:8px">
+              <svg width="14" height="14" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <path d="M21 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+              </svg>
+              SIGN UP
+            </button>
+            <div
+              style="display:flex;align-items:center;gap:6px;margin-top:16px;padding-top:10px;border-top:1px solid #f0f0f0">
+              <svg width="12" height="12" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0110 0v4" />
+              </svg>
+              <span style="font-size:10px;color:#888">We keep your information safe and private.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="screen" id="s-dashboard">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-hdr">
+            <div class="logo-row">
+              <svg width="28" height="30" viewBox="0 0 52 56" fill="none">
+                <path d="M26 2L4 10V28C4 40 14 50 26 54C38 50 48 40 48 28V10L26 2Z" fill="#1a3a6b" />
+                <rect x="22" y="16" width="8" height="20" rx="2" fill="white" />
+                <rect x="16" y="22" width="20" height="8" rx="2" fill="white" />
+                <path d="M16 38L26 46L36 38" stroke="white" stroke-width="3.5" stroke-linecap="round"
+                  stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="logo-nm">Careio</span>
+            </div>
+            <div class="hdr-icons">
+              <div class="hico" onclick="goP('voice')"><svg viewBox="0 0 24 24">
+                  <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                  <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+                </svg></div>
+              <div class="hico"><svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg></div>
+              <div class="hico" onclick="goP('reminder')" style="position:relative"><svg viewBox="0 0 24 24">
+                  <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+                </svg>
+                <div class="badge-dot">2</div>
+              </div>
+            </div>
+          </div>
+          <div class="sc">
+            <div class="sec-hdr">Today's medications</div>
+            <div class="med-row" onclick="goP('med-detail')">
+              <div class="med-ico"><svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="15" rx="2" />
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                </svg></div>
+              <div class="med-info">
+                <div class="med-time">9:00AM</div>
+                <div class="med-name">Paracetamol 500 mg</div>
+                <div class="med-dose">1 tablet</div>
+              </div>
+              <div class="med-st st-ok"><svg viewBox="0 0 24 24" stroke="#1cb85e" fill="none" stroke-width="2.5"
+                  width="14" height="14">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>
+            </div>
+            <div class="med-row" onclick="goP('med-detail')">
+              <div class="med-ico"><svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="15" rx="2" />
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                </svg></div>
+              <div class="med-info">
+                <div class="med-time">1:00PM</div>
+                <div class="med-name">Atorvastatin 10 mg</div>
+                <div class="med-dose">1 tablet</div>
+              </div>
+              <div class="med-st st-warn"><svg viewBox="0 0 24 24" stroke="#f57c00" fill="none" stroke-width="2"
+                  width="14" height="14">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg></div>
+            </div>
+            <div class="med-row" onclick="goP('med-detail')">
+              <div class="med-ico"><svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="15" rx="2" />
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                </svg></div>
+              <div class="med-info">
+                <div class="med-time">8:00PM</div>
+                <div class="med-name">Rosuvastatin 20 mg</div>
+                <div class="med-dose">1 tablet</div>
+              </div>
+              <div class="med-st st-pend"></div>
+            </div>
+            <div
+              style="margin:10px 14px;background:#f0f6ff;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer"
+              onclick="goP('reminder')">
+              <svg width="16" height="16" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <div style="flex:1">
+                <div style="font-size:11px;font-weight:700;color:#888">Next reminder</div>
+                <div style="font-size:12px;font-weight:700;color:#1a1a2e">1:00PM &nbsp;·&nbsp; Atorvastatin 500 mg</div>
+              </div>
+              <div style="font-size:11px;font-weight:700;color:#1cb85e">In 2 hours</div>
+            </div>
+            <div style="padding:0 14px 14px"><button class="btn-r" onclick="goP('emergency')"><svg width="15"
+                  height="15" viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6z" />
+                </svg>Emergency</button></div>
+          </div>
+          <div class="bnav">
+            <div class="bn on" onclick="goP('dashboard')"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg><span>Home</span></div>
+            <div class="bn" onclick="goP('med-detail')"><svg viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="15" rx="2" />
+              </svg><span>Medications</span></div>
+            <div class="bn" onclick="goP('scan')"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="8" y1="3" x2="8" y2="21" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+              </svg><span>Scan</span></div>
+            <div class="bn" onclick="goP('reminder')"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+              </svg><span>Reminders</span></div>
+            <div class="bn" onclick="goP('ai-chat')"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg><span>More</span></div>
+          </div>
+        </div>
+
+        <!-- SCAN -->
+        <div class="screen" id="s-scan">
+          <div class="sb" style="background:#1a1a2e;color:white"><span>9:41</span>
+            <div class="sb-r">
+              <div class="sb-sig" style="background:white"></div>
+              <div class="sb-sig" style="background:white"></div>
+              <div class="sb-sig" style="background:white"></div>
+              <div class="sb-bat" style="border-color:white">
+                <div class="sb-batf" style="background:white"></div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="background:#1a1a2e;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+            <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="goP('dashboard')">
+              <svg width="15" height="15" viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              <svg width="20" height="22" viewBox="0 0 52 56" fill="none">
+                <path d="M26 2L4 10V28C4 40 14 50 26 54C38 50 48 40 48 28V10L26 2Z" fill="white" fill-opacity="0.9" />
+                <rect x="22" y="16" width="8" height="20" rx="2" fill="#1a1a2e" />
+                <rect x="16" y="22" width="20" height="8" rx="2" fill="#1a1a2e" />
+                <path d="M16 38L26 46L36 38" stroke="#1a1a2e" stroke-width="3.5" stroke-linecap="round"
+                  stroke-linejoin="round" fill="none" />
+              </svg>
+              <span style="color:white;font-size:14px;font-weight:700">Scan Medication</span>
+            </div>
+            <div class="hico" style="border-color:rgba(255,255,255,0.3)"><svg viewBox="0 0 24 24" stroke="white">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg></div>
+          </div>
+          <div
+            style="flex:1;background:#2a2a3e;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,0.4)"></div>
+            <div
+              style="position:absolute;top:12px;background:rgba(0,0,0,0.6);border-radius:8px;padding:8px 14px;z-index:2">
+              <span style="color:white;font-size:12px;font-weight:600">Place the medication inside the frame</span>
+            </div>
+            <div style="position:relative;width:170px;height:170px;z-index:1">
+              <div
+                style="position:absolute;top:0;left:0;width:22px;height:22px;border-top:3px solid #4fc3f7;border-left:3px solid #4fc3f7;border-radius:4px 0 0 0">
+              </div>
+              <div
+                style="position:absolute;top:0;right:0;width:22px;height:22px;border-top:3px solid #4fc3f7;border-right:3px solid #4fc3f7;border-radius:0 4px 0 0">
+              </div>
+              <div
+                style="position:absolute;bottom:0;left:0;width:22px;height:22px;border-bottom:3px solid #4fc3f7;border-left:3px solid #4fc3f7;border-radius:0 0 0 4px">
+              </div>
+              <div
+                style="position:absolute;bottom:0;right:0;width:22px;height:22px;border-bottom:3px solid #4fc3f7;border-right:3px solid #4fc3f7;border-radius:0 0 4px 0">
+              </div>
+              <div
+                style="position:absolute;left:4px;right:4px;height:2px;background:#4fc3f7;border-radius:2px;animation:scan-mv 2s ease-in-out infinite;top:10px">
+              </div>
+              <div
+                style="position:absolute;inset:20px;background:rgba(255,255,255,0.06);border-radius:4px;display:flex;align-items:center;justify-content:center">
+                <svg width="60" height="40" viewBox="0 0 80 50" style="opacity:0.4">
+                  <ellipse cx="40" cy="25" rx="35" ry="18" fill="white" />
+                  <ellipse cx="40" cy="23" rx="28" ry="14" fill="#ccc" />
+                </svg></div>
+            </div>
+            <div style="position:absolute;bottom:12px;left:0;right:0;padding:0 14px;z-index:2">
+              <div style="background:rgba(0,0,0,0.6);border-radius:8px;padding:10px 12px">
+                <div style="color:rgba(255,255,255,0.7);font-size:10px;font-weight:700;margin-bottom:4px">Tips:</div>
+                <div style="color:rgba(255,255,255,0.6);font-size:10px;line-height:1.6">• Find a area with good lighting
+                  conditions<br>• Place pill or pack in the frame</div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="background:#1a1a2e;padding:10px 14px 14px;display:flex;justify-content:space-around;align-items:center;flex-shrink:0">
+            <div
+              style="width:34px;height:34px;border:2px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+              </svg></div>
+            <div
+              style="width:52px;height:52px;background:white;border-radius:50%;border:4px solid rgba(255,255,255,0.3);cursor:pointer;animation:pulse-ring 1.5s infinite"
+              onclick="goP('med-detail')"></div>
+            <div
+              style="width:34px;height:34px;border:2px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg></div>
+          </div>
+        </div>
+
+        <!-- REMINDER -->
+        <div class="screen" id="s-reminder">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-hdr">
+            <div class="logo-row">
+              <svg width="28" height="30" viewBox="0 0 52 56" fill="none">
+                <path d="M26 2L4 10V28C4 40 14 50 26 54C38 50 48 40 48 28V10L26 2Z" fill="#1a3a6b" />
+                <rect x="22" y="16" width="8" height="20" rx="2" fill="white" />
+                <rect x="16" y="22" width="20" height="8" rx="2" fill="white" />
+                <path d="M16 38L26 46L36 38" stroke="white" stroke-width="3.5" stroke-linecap="round"
+                  stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="logo-nm">Careio</span>
+            </div>
+            <div class="hdr-icons">
+              <div class="hico" onclick="goP('voice')"><svg viewBox="0 0 24 24">
+                  <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                  <path d="M19 10v2a7 7 0 01-14 0v-2" />
+                </svg></div>
+              <div class="hico"><svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                </svg></div>
+              <div class="hico" style="position:relative"><svg viewBox="0 0 24 24">
+                  <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+                </svg>
+                <div class="badge-dot">2</div>
+              </div>
+            </div>
+          </div>
+          <div class="sc">
+            <div style="background:#f57c00;padding:24px 20px;display:flex;flex-direction:column;align-items:center">
+              <div
+                style="width:52px;height:52px;background:rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulse-ring 1.5s infinite">
+                <svg width="26" height="26" viewBox="0 0 24 24" stroke="white" fill="white" stroke-width="1">
+                  <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+                </svg>
+              </div>
+              <div style="font-size:16px;font-weight:700;color:white;margin-top:10px">Time for your medication</div>
+              <div style="font-size:28px;font-weight:800;color:white;margin-top:4px">1:00PM</div>
+              <div
+                style="background:white;border-radius:10px;padding:12px 20px;margin-top:12px;text-align:center;width:100%">
+                <div style="font-size:15px;font-weight:800;color:#1a1a2e">Atorvastatin 500 mg</div>
+                <div style="font-size:12px;color:#666;margin-top:2px">1 tablet</div>
+              </div>
+            </div>
+            <div style="padding:14px">
+              <button class="btn-g" id="take-btn" onclick="markTaken()"
+                style="display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16"
+                  viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>I've Taken It</button>
+              <button class="btn-w" style="margin-top:8px" onclick="goP('dashboard')">Skip for Now</button>
+              <div style="text-align:center;font-size:11px;color:#999;margin-top:8px">Reminder will repeat in 15 min
+              </div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bn" onclick="goP('dashboard')"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg><span>Home</span></div>
+            <div class="bn" onclick="goP('med-detail')"><svg viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="15" rx="2" />
+              </svg><span>Medications</span></div>
+            <div class="bn" onclick="goP('scan')"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+              </svg><span>Scan</span></div>
+            <div class="bn on"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+              </svg><span>Reminders</span></div>
+            <div class="bn" onclick="goP('ai-chat')"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+              </svg><span>More</span></div>
+          </div>
+        </div>
+
+        <!-- EMERGENCY -->
+        <div class="screen" id="s-emergency">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="back-row" onclick="goP('dashboard')"><svg viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg><span style="font-size:16px;font-weight:800;color:#1a1a2e;margin-left:4px">Emergency</span></div>
+          <div class="sc">
+            <div
+              style="display:flex;flex-direction:column;align-items:center;padding:24px 20px 20px;background:#fdecea">
+              <div
+                style="width:72px;height:72px;background:#e53935;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulse-ring 1.5s infinite">
+                <svg width="34" height="34" viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6z" />
+                  <path d="M15 2c2.7.7 4.9 2.8 5.7 5.5" />
+                </svg>
+              </div>
+              <div style="font-size:18px;font-weight:800;color:#c62828;margin-top:12px">Need help?</div>
+              <div style="font-size:12px;color:#888;margin-top:4px;text-align:center">Contact your caregiver with one
+                tap.</div>
+            </div>
+            <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
+              <button class="btn-r"><svg width="16" height="16" viewBox="0 0 24 24" stroke="white" fill="none"
+                  stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6z" />
+                </svg>Call Caregiver</button>
+              <button
+                style="background:#e8eef8;color:#1a3a6b;border:none;border-radius:10px;padding:13px;font-size:13px;font-weight:700;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px"><svg
+                  width="15" height="15" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                </svg>Send Message</button>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bn" onclick="goP('dashboard')"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg><span>Home</span></div>
+            <div class="bn" onclick="goP('med-detail')"><svg viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="15" rx="2" />
+              </svg><span>Medications</span></div>
+            <div class="bn" onclick="goP('scan')"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+              </svg><span>Scan</span></div>
+            <div class="bn" onclick="goP('reminder')"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              </svg><span>Reminders</span></div>
+            <div class="bn" onclick="goP('ai-chat')"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+              </svg><span>More</span></div>
+          </div>
+        </div>
+
+        <!-- VOICE -->
+        <div class="screen" id="s-voice">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="back-row" onclick="goP('dashboard')"><svg viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg><span>Careio Assistant</span></div>
+          <div class="sc">
+            <div style="display:flex;flex-direction:column;align-items:center;padding:28px 20px 20px">
+              <div id="voice-ring" onclick="toggleVoice()"
+                style="width:90px;height:90px;background:#eef2fb;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer">
+                <div
+                  style="width:70px;height:70px;background:#1a3a6b;border-radius:50%;display:flex;align-items:center;justify-content:center">
+                  <svg width="30" height="30" viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2">
+                    <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                    <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+                  </svg>
+                </div>
+              </div>
+              <div id="voice-status" style="font-size:18px;font-weight:700;color:#1a1a2e;margin-top:16px">Listening...
+              </div>
+              <div id="wave-row" style="display:flex;align-items:center;gap:3px;height:28px;margin:10px 0">
+                <div class="wbar" style="height:5px;animation:wave 0.7s 0s infinite"></div>
+                <div class="wbar" style="height:14px;animation:wave 0.7s 0.1s infinite"></div>
+                <div class="wbar" style="height:22px;animation:wave 0.7s 0.2s infinite"></div>
+                <div class="wbar" style="height:16px;animation:wave 0.7s 0.3s infinite"></div>
+                <div class="wbar" style="height:10px;animation:wave 0.7s 0.4s infinite"></div>
+                <div class="wbar" style="height:18px;animation:wave 0.7s 0.5s infinite"></div>
+                <div class="wbar" style="height:12px;animation:wave 0.7s 0.6s infinite"></div>
+                <div class="wbar" style="height:20px;animation:wave 0.7s 0.7s infinite"></div>
+                <div class="wbar" style="height:8px;animation:wave 0.7s 0.8s infinite"></div>
+              </div>
+              <div style="background:#eef2fb;border-radius:10px;padding:12px 16px;width:100%;margin-top:8px">
+                <div style="font-size:11px;font-weight:700;color:#888;margin-bottom:8px">You can say things like:</div>
+                <div style="font-size:12px;color:#1a3a6b;line-height:2">• What is my next medication?<br>• Tell me about
+                  this medicine<br>• Call my caregiver</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI CHAT -->
+        <div class="screen" id="s-ai-chat">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="back-row" onclick="goP('dashboard')">
+            <svg viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span style="flex:1">Careio Assistant</span>
+            <div
+              style="width:28px;height:28px;background:#1a3a6b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:white">
+              AI</div>
+          </div>
+          <div class="sc" id="chat-msgs" style="padding:12px;display:flex;flex-direction:column;gap:5px">
+            <div class="chat-bubble cb-them">Hello Sahan!<br>How can I help you today?</div>
+            <div class="chat-bubble cb-me">Can I take this medication with food?</div>
+            <div class="chat-bubble cb-them">Atorvastatin can be taken with or without food, but it is best to take it
+              at the same time every day.</div>
+            <div class="chat-bubble cb-them">Do you have any other questions?</div>
+          </div>
+          <div class="chat-chips">
+            <div class="chip" onclick="addChat('Side effects')">Side effects</div>
+            <div class="chip" onclick="addChat('Missed dose')">Missed dose</div>
+            <div class="chip" onclick="addChat('Storage')">Storage</div>
+          </div>
+          <div class="chat-inp">
+            <input id="chat-input" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()" />
+            <button class="chat-send" onclick="sendChat()"><svg viewBox="0 0 24 24">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg></button>
+          </div>
+        </div>
+
+        <!-- MED DETAIL -->
+        <div class="screen" id="s-med-detail">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #f0f0f0;flex-shrink:0">
+            <div style="cursor:pointer" onclick="goP('dashboard')"><svg width="16" height="16" viewBox="0 0 24 24"
+                stroke="#1a3a6b" fill="none" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6" />
+              </svg></div>
+            <div
+              style="width:26px;height:26px;border-radius:50%;border:1.5px solid #e0e6f0;display:flex;align-items:center;justify-content:center;cursor:pointer">
+              <svg width="13" height="13" viewBox="0 0 24 24" stroke="#e53935" fill="none" stroke-width="2">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+              </svg></div>
+          </div>
+          <div class="sc">
+            <div style="padding:14px 14px 8px">
+              <div style="font-size:20px;font-weight:800;color:#1a1a2e">Atorvastatin 10 mg</div>
+              <div style="font-size:13px;color:#888;margin-top:2px">Tablet</div>
+            </div>
+            <div style="display:flex;justify-content:center;padding:14px 0">
+              <div
+                style="width:90px;height:90px;background:#f0f4ff;border-radius:16px;display:flex;align-items:center;justify-content:center">
+                <svg width="60" height="40" viewBox="0 0 80 50">
+                  <ellipse cx="40" cy="25" rx="33" ry="16" fill="#d0d8f0" />
+                  <ellipse cx="40" cy="23" rx="28" ry="12" fill="#e8ecfa" /><text x="40" y="28" text-anchor="middle"
+                    font-size="14" fill="#1a3a6b" font-weight="800">10</text>
+                </svg>
+              </div>
+            </div>
+            <div style="margin:0 14px;display:flex;flex-direction:column;gap:6px">
+              <div
+                style="background:#f8fafd;border-radius:10px;padding:12px;display:flex;align-items:flex-start;gap:10px">
+                <div
+                  style="width:28px;height:28px;background:#eef2fb;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="15" rx="2" />
+                    <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                  </svg></div>
+                <div>
+                  <div style="font-size:10px;color:#888;font-weight:600">Dosage</div>
+                  <div style="font-size:14px;font-weight:800;color:#1a1a2e">1 tablet</div>
+                </div>
+              </div>
+              <div
+                style="background:#f8fafd;border-radius:10px;padding:12px;display:flex;align-items:flex-start;gap:10px">
+                <div
+                  style="width:28px;height:28px;background:#eef2fb;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" stroke="#1a3a6b" fill="none" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg></div>
+                <div>
+                  <div style="font-size:10px;color:#888;font-weight:600">When to take</div>
+                  <div style="font-size:14px;font-weight:800;color:#1a1a2e">Every day at 1:00 PM</div>
+                </div>
+              </div>
+              <div
+                style="background:#e8f5ee;border-radius:10px;padding:12px;display:flex;align-items:flex-start;gap:10px">
+                <div
+                  style="width:28px;height:28px;background:#c8e6d0;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" stroke="#1cb85e" fill="none" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg></div>
+                <div>
+                  <div style="font-size:10px;color:#2d6e45;font-weight:600">Important</div>
+                  <div style="font-size:13px;font-weight:700;color:#1a4a2e">Take before the lunch</div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:14px"><button class="btn-g" onclick="goP('dashboard')">I Understand</button></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="scr-tabs" id="ptabs">
+        <div class="st on" onclick="goP('register')">Register</div>
+        <div class="st" onclick="goP('login')">Login</div>
+        <div class="st" onclick="goP('dashboard')">Dashboard</div>
+        <div class="st" onclick="goP('scan')">Scan</div>
+        <div class="st" onclick="goP('reminder')">Reminder</div>
+        <div class="st" onclick="goP('emergency')">Emergency</div>
+        <div class="st" onclick="goP('voice')">Voice</div>
+        <div class="st" onclick="goP('ai-chat')">AI Chat</div>
+        <div class="st" onclick="goP('med-detail')">Med Detail</div>
+      </div>
+    </div>
+
+    <!-- CAREGIVER PHONE -->
+    <div class="phone-wrap" id="phone-caregiver" style="display:none">
+      <div class="phone-label">Caregiver App</div>
+      <div class="phone" id="ph-caregiver">
+
+        <!-- ALERTS -->
+        <div class="screen active" id="sc-alerts">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="back-row" style="cursor:default"><svg viewBox="0 0 24 24" style="opacity:0">
+              <polyline points="15 18 9 12 15 6" />
+            </svg><span style="font-size:16px;font-weight:800;color:#1a1a2e">Alerts</span></div>
+          <div style="display:flex;padding:0 14px 10px;gap:6px;flex-shrink:0">
+            <div id="at-all" onclick="filterAlerts('all')"
+              style="flex:1;padding:6px;text-align:center;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid #1a3a6b;background:#1a3a6b;color:white;cursor:pointer">
+              All</div>
+            <div id="at-unread" onclick="filterAlerts('unread')"
+              style="flex:1;padding:6px;text-align:center;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid #d0d8e8;color:#888;cursor:pointer">
+              Unread</div>
+          </div>
+          <div class="sc">
+            <div class="alert-card ac-red" onclick="goC('patient-profile')">
+              <div class="ac-ico" style="background:#fbc8c8"><svg viewBox="0 0 24 24" stroke="#e53935">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg></div>
+              <div class="ac-text">
+                <div class="ac-title">Sarah missed medication</div>
+                <div class="ac-sub">30 min ago</div>
+              </div>
+              <div class="ac-badge" style="background:#fdecea"><svg viewBox="0 0 24 24" stroke="#e53935" fill="none"
+                  width="14" height="14" stroke-width="2.5">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg></div>
+            </div>
+            <div class="alert-card ac-amber">
+              <div class="ac-ico" style="background:#ffe082"><svg viewBox="0 0 24 24" stroke="#f57c00">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0110 0v4" />
+                </svg></div>
+              <div class="ac-text">
+                <div class="ac-title">Michael needs attention</div>
+                <div class="ac-sub">2 hr ago</div>
+              </div>
+              <div class="ac-badge" style="background:#fff3e0"><svg viewBox="0 0 24 24" stroke="#f57c00" fill="none"
+                  width="14" height="14" stroke-width="2.5">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                </svg></div>
+            </div>
+            <div class="alert-card ac-green">
+              <div class="ac-ico" style="background:#a5d6a7"><svg viewBox="0 0 24 24" stroke="#1cb85e">
+                  <polyline points="9 11 12 14 22 4" />
+                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                </svg></div>
+              <div class="ac-text">
+                <div class="ac-title">John completed medication</div>
+                <div class="ac-sub">Today, 9:05 AM</div>
+              </div>
+              <div class="ac-badge" style="background:#e8f5ee"><svg viewBox="0 0 24 24" stroke="#1cb85e" fill="none"
+                  width="14" height="14" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg><span>Home</span></div>
+            <div class="bn on" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+              </svg><span>Patients</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <polyline points="9 11 12 14 22 4" />
+              </svg><span>Tasks</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+              </svg><span>Alerts</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+              </svg><span>More</span></div>
+          </div>
+        </div>
+
+        <!-- PATIENT PROFILE -->
+        <div class="screen" id="sc-patient-profile">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="back-row" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg><span>John Smith</span></div>
+          <div class="ptab">
+            <div class="pt on" id="pp-sum" onclick="showPP('summary')">Summary</div>
+            <div class="pt" id="pp-med" onclick="showPP('medications')">Medications</div>
+            <div class="pt" id="pp-hist" onclick="showPP('history')">History</div>
+          </div>
+          <div class="sc">
+            <div style="margin:12px 14px;background:#f8fafd;border-radius:10px;padding:14px">
+              <div style="font-size:12px;font-weight:700;color:#888;margin-bottom:8px">Today's progress</div>
+              <div style="font-size:15px;font-weight:800;color:#1cb85e;margin-bottom:8px">2 / 3 completed</div>
+              <div class="prog-bar-bg">
+                <div class="prog-bar-fill" style="width:67%"></div>
+              </div>
+            </div>
+            <div style="margin:0 14px 10px;background:#f8fafd;border-radius:10px;padding:14px">
+              <div style="font-size:12px;font-weight:700;color:#888;margin-bottom:4px">Next medication</div>
+              <div style="font-size:15px;font-weight:800;color:#1a1a2e">1:00 PM</div>
+              <div style="font-size:13px;color:#555">Atorvastatin 10 mg</div>
+            </div>
+            <div
+              style="margin:0 14px;background:#f8fafd;border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#888;margin-bottom:4px">Adherence (This week)</div>
+                <div style="font-size:22px;font-weight:800;color:#1a1a2e">87%</div>
+              </div>
+              <div style="position:relative;width:56px;height:56px">
+                <svg width="56" height="56" viewBox="0 0 56 56">
+                  <circle cx="28" cy="28" r="22" fill="none" stroke="#e8eef8" stroke-width="5" />
+                  <circle cx="28" cy="28" r="22" fill="none" stroke="#1cb85e" stroke-width="5" stroke-linecap="round"
+                    stroke-dasharray="138.2" stroke-dashoffset="18" transform="rotate(-90 28 28)" />
+                </svg>
+                <div
+                  style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#1a1a2e">
+                  87%</div>
+              </div>
+            </div>
+            <div style="padding:12px 14px">
+              <button class="btn-g" onclick="goC('ai-suggest')">View AI Suggestions</button>
+              <button
+                style="background:white;color:#1a3a6b;border:1.5px solid #1a3a6b;border-radius:10px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:8px"
+                onclick="goC('med-history')">View Medication History</button>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bn" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg><span>Home</span></div>
+            <div class="bn on"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg><span>Patients</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <polyline points="9 11 12 14 22 4" />
+              </svg><span>Tasks</span></div>
+            <div class="bn" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              </svg><span>Alerts</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+              </svg><span>More</span></div>
+          </div>
+        </div>
+
+        <!-- MED HISTORY -->
+        <div class="screen" id="sc-med-history">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="back-row" onclick="goC('patient-profile')"><svg viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg><span>Medication History</span></div>
+          <div class="sc">
+            <div class="sec-hdr">Today</div>
+            <div class="med-row">
+              <div class="med-ico"><svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="15" rx="2" />
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                </svg></div>
+              <div class="med-info">
+                <div class="med-time">9:00 AM</div>
+                <div class="med-name">Paracetamol 500 mg</div>
+                <div class="med-dose" style="color:#1cb85e;font-weight:700">Taken</div>
+              </div>
+              <div class="med-st st-ok"><svg viewBox="0 0 24 24" stroke="#1cb85e" fill="none" stroke-width="2.5"
+                  width="14" height="14">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>
+            </div>
+            <div class="med-row" style="background:#fdecea">
+              <div class="med-ico" style="background:#fbc8c8"><svg viewBox="0 0 24 24" stroke="#e53935">
+                  <rect x="2" y="7" width="20" height="15" rx="2" />
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                </svg></div>
+              <div class="med-info">
+                <div class="med-time">1:00 PM</div>
+                <div class="med-name">Atorvastatin 10 mg</div>
+                <div class="med-dose" style="color:#e53935;font-weight:700">Missed</div>
+              </div>
+              <div class="med-st st-miss"><svg viewBox="0 0 24 24" stroke="#e53935" fill="none" stroke-width="2.5"
+                  width="14" height="14">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg></div>
+            </div>
+            <div class="med-row">
+              <div class="med-ico"><svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="15" rx="2" />
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                </svg></div>
+              <div class="med-info">
+                <div class="med-time">8:00 PM</div>
+                <div class="med-name">Rosuvastatin 20 mg</div>
+                <div class="med-dose">Pending</div>
+              </div>
+              <div class="med-st st-pend"></div>
+            </div>
+            <div style="padding:12px 14px"><button class="btn-w" onclick="goC('patient-profile')">View Full
+                History</button></div>
+          </div>
+          <div class="bnav">
+            <div class="bn" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg><span>Home</span></div>
+            <div class="bn on"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              </svg><span>Patients</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <polyline points="9 11 12 14 22 4" />
+              </svg><span>Tasks</span></div>
+            <div class="bn" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              </svg><span>Alerts</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+              </svg><span>More</span></div>
+          </div>
+        </div>
+
+        <!-- AI SUGGEST -->
+        <div class="screen" id="sc-ai-suggest">
+          <div class="sb">9:41<div class="sb-r">
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-sig"></div>
+              <div class="sb-bat">
+                <div class="sb-batf"></div>
+              </div>
+            </div>
+          </div>
+          <div class="back-row" onclick="goC('patient-profile')"><svg viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg><span style="flex:1">AI Suggestions</span>
+            <div
+              style="width:28px;height:28px;background:#1cb85e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:white">
+              AI</div>
+          </div>
+          <div class="sc">
+            <div style="margin:14px;background:#f8fafd;border-radius:12px;padding:14px">
+              <div style="font-size:13px;color:#555;line-height:1.6">Based on John's medication history and health data:
+              </div>
+            </div>
+            <div style="margin:0 14px;display:flex;flex-direction:column;gap:8px">
+              <div
+                style="background:#f8fafd;border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+                <div style="width:6px;height:6px;background:#1a3a6b;border-radius:50%;margin-top:6px;flex-shrink:0">
+                </div>
+                <div style="font-size:13px;color:#1a1a2e;line-height:1.5">Consider setting earlier reminders for
+                  afternoon dose.</div>
+              </div>
+              <div
+                style="background:#f8fafd;border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+                <div style="width:6px;height:6px;background:#1a3a6b;border-radius:50%;margin-top:6px;flex-shrink:0">
+                </div>
+                <div style="font-size:13px;color:#1a1a2e;line-height:1.5">Regular check-up for cholesterol is
+                  recommended.</div>
+              </div>
+              <div
+                style="background:#f8fafd;border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+                <div style="width:6px;height:6px;background:#1a3a6b;border-radius:50%;margin-top:6px;flex-shrink:0">
+                </div>
+                <div style="font-size:13px;color:#1a1a2e;line-height:1.5">Ensure low-salt diet and regular exercise.
+                </div>
+              </div>
+            </div>
+            <div style="padding:14px"><button class="btn-w" onclick="goC('med-history')">View Detailed Insights</button>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bn" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg><span>Home</span></div>
+            <div class="bn on"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              </svg><span>Patients</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <polyline points="9 11 12 14 22 4" />
+              </svg><span>Tasks</span></div>
+            <div class="bn" onclick="goC('alerts')"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              </svg><span>Alerts</span></div>
+            <div class="bn"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+              </svg><span>More</span></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="scr-tabs" id="ctabs">
+        <div class="st on" onclick="goC('alerts')">Alerts</div>
+        <div class="st" onclick="goC('patient-profile')">Patient Profile</div>
+        <div class="st" onclick="goC('med-history')">Med History</div>
+        <div class="st" onclick="goC('ai-suggest')">AI Suggestions</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goP(id) {
+    document.querySelectorAll('#ph-patient .screen').forEach(s => s.classList.remove('active'));
+    var s = document.getElementById('s-' + id);
+    if (s) { s.classList.add('active'); }
+    document.querySelectorAll('#ptabs .st').forEach(t => t.classList.remove('on'));
+    document.querySelectorAll('#ptabs .st').forEach(t => { if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + id + "'")) t.classList.add('on'); });
+  }
+  function goC(id) {
+    document.querySelectorAll('#ph-caregiver .screen').forEach(s => s.classList.remove('active'));
+    var s = document.getElementById('sc-' + id) || document.getElementById('sc-' + id.replace(/-/g, '_'));
+    if (s) { s.classList.add('active'); }
+    document.querySelectorAll('#ctabs .st').forEach(t => t.classList.remove('on'));
+    document.querySelectorAll('#ctabs .st').forEach(t => { if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + id + "'")) t.classList.add('on'); });
+  }
+  function setUser(type) {
+    document.getElementById('utab-patient').classList.toggle('on', type === 'patient');
+    document.getElementById('utab-caregiver').classList.toggle('on', type === 'caregiver');
+    document.getElementById('phone-patient').style.display = type === 'patient' ? 'flex' : 'none';
+    document.getElementById('phone-caregiver').style.display = type === 'caregiver' ? 'flex' : 'none';
+  }
+  function markTaken() {
+    var btn = document.getElementById('take-btn');
+    btn.textContent = 'Medication logged!';
+    btn.style.background = '#0d8c40';
+    setTimeout(() => goP('dashboard'), 1000);
+  }
+  function toggleVoice() {
+    var ring = document.getElementById('voice-ring');
+    var status = document.getElementById('voice-status');
+    var active = ring.dataset.active === '1';
+    if (!active) { ring.style.background = '#dce8fc'; ring.style.boxShadow = '0 0 0 8px rgba(26,58,107,0.1)'; status.textContent = 'Listening...'; ring.dataset.active = '1'; }
+    else { ring.style.background = '#eef2fb'; ring.style.boxShadow = 'none'; status.textContent = 'Tap to speak'; ring.dataset.active = '0'; }
+  }
+  var chatReplies = { 'Side effects': 'Common side effects of Atorvastatin include muscle pain and mild stomach upset. Contact your doctor if symptoms persist.', 'Missed dose': 'If you miss a dose, take it as soon as you remember. If nearly time for the next dose, skip the missed one.', 'Storage': 'Store at room temperature, away from moisture and heat. Keep out of reach of children.' };
+  function addChat(topic) {
+    var msgs = document.getElementById('chat-msgs');
+    var u = document.createElement('div'); u.className = 'chat-bubble cb-me'; u.textContent = topic; msgs.appendChild(u);
+    setTimeout(() => { var r = document.createElement('div'); r.className = 'chat-bubble cb-them'; r.textContent = chatReplies[topic] || 'Happy to help with that!'; msgs.appendChild(r); msgs.scrollTop = msgs.scrollHeight; }, 400);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  function sendChat() {
+    var inp = document.getElementById('chat-input'); var val = inp.value.trim(); if (!val) return;
+    var msgs = document.getElementById('chat-msgs');
+    var u = document.createElement('div'); u.className = 'chat-bubble cb-me'; u.textContent = val; msgs.appendChild(u); inp.value = '';
+    setTimeout(() => { var r = document.createElement('div'); r.className = 'chat-bubble cb-them'; r.textContent = 'I understand your question about "' + val + '". Please consult your doctor for personalised advice. I\'m here for general medication guidance.'; msgs.appendChild(r); msgs.scrollTop = msgs.scrollHeight; }, 600);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  function filterAlerts(type) {
+    document.getElementById('at-all').style.cssText = 'flex:1;padding:6px;text-align:center;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid ' + (type === 'all' ? '#1a3a6b;background:#1a3a6b;color:white' : '#d0d8e8;background:white;color:#888');
+    document.getElementById('at-unread').style.cssText = 'flex:1;padding:6px;text-align:center;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid ' + (type === 'unread' ? '#1a3a6b;background:#1a3a6b;color:white' : '#d0d8e8;background:white;color:#888');
+  }
+  function showPP(tab) {
+    ['sum', 'med', 'hist'].forEach(t => { document.getElementById('pp-' + t).classList.remove('on'); });
+    var map = { summary: 'sum', medications: 'med', history: 'hist' };
+    document.getElementById('pp-' + map[tab]).classList.add('on');
+    if (tab === 'history') goC('med-history');
+  }
+</script>
